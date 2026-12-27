@@ -6,7 +6,7 @@ group = "com.flawtrail"
 version = "0.1.0"
 
 /** The oldest Burp that has all we call. The check compiles against its API too. */
-val oldestBurp = "2024.12"
+val oldestBurp = "2026.7"
 
 val oldApi = configurations.create("oldApi")
 
