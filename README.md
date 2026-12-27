@@ -7,6 +7,8 @@
 
 Send what you find in Burp Suite to [Flawtrail](https://github.com/flawtrail/flawtrail), the open source platform for pentest reports: a request and its response as a new finding, as proof for one that is there, or what Burp's scanner reported.
 
+**This is new.** It has tests of its own, but nobody has used it in a real pentest yet. If something goes wrong, please [tell us](https://github.com/flawtrail/flawtrail-burp/issues).
+
 It works in the Community Edition and in Professional, from version 2024.12. Scanner issues need Professional. Your Flawtrail has to be newer than 0.1.0-beta.11.
 
 ![The dialog "Send to Flawtrail" with a title, a CVSS vector and the request, where the key in the Authorization header is left out](docs/send.png)
@@ -19,13 +21,11 @@ The rest is in a tab of its own: the connection, the engagement you work in, the
 
 ## Install it
 
-1. Download `flawtrail-burp-0.1.0.jar` from the [releases](https://github.com/flawtrail/flawtrail-burp/releases), or [build it yourself](#build-it).
-2. In Burp, open Extensions, press Add, choose the type Java and the file.
+1. [Build it](#build-it), which takes one command. The first release, with a file to download, comes when it has been tried out.
+2. In Burp, open Extensions, press Add, choose the type Java and the file `build/libs/flawtrail-burp-0.1.0.jar`.
 3. Open the tab Flawtrail, write the address you open Flawtrail at, and press Connect.
 4. Your browser shows a page of your Flawtrail. Sign in, choose which engagements Burp may reach, and press Allow. Tick "Write in my name" there if your findings should be your own drafts. Without it they wait in triage until a person accepts them.
 5. Choose the engagement you work in. Burp remembers it for this project.
-
-To check that a release was built from this repository: `gh attestation verify flawtrail-burp-0.1.0.jar --repo flawtrail/flawtrail-burp`.
 
 ## Use it
 
@@ -69,7 +69,7 @@ You need Java 21 or newer, and nothing else:
 ./gradlew build
 ```
 
-The .jar is in `build/libs`. The same sources and the same Java version give the same file.
+The .jar is in `build/libs`. On Windows, write `gradlew build`. The same sources and the same Java version give the same file.
 
 ## Licence
 
