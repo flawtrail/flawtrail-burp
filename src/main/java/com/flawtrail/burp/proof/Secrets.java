@@ -27,9 +27,12 @@ public final class Secrets {
     private static final Pattern NOTHING = Pattern.compile("(?i)(?:…|\\.{3}|\\*+|x{3,}|\\$.*|%\\w+%|\\{.*|<.*|\\^\\w+\\^|FUZZ\\w*|\\[?redacted\\]?|true|false|null|none|undefined|required|optional|yes|no|on|off)");
     /** Tools where -p takes a password. For most others it is a port. */
     private static final Pattern LOGS_IN = Pattern.compile("(?i)(?:^|[\\s/\\\\|;&(])(?:nxc|netexec|crackmapexec|cme|evil-winrm|smbmap|sshpass|mysql|mysqldump|mongo|mongosh|certipy(?:-ad)?|bloodhound(?:-python|\\.py)?|bloodyad|kerbrute|wfuzz|medusa|ncrack|hydra|xfreerdp|wmiexec|psql)(?:\\.py|\\.exe)?(?=\\s)");
-    private static final String NAMES = "pass(?:word|wd|phrase)?|pwd|secret|client[_-]?secret|api[_-]?key|access[_-]?key(?:[_-]?id)?|secret[_-]?(?:access[_-]?)?key|private[_-]?key|(?:access|refresh|id|auth|bearer|session|csrf|api)[_-]?token|token|session(?:[_-]?id)?|jsessionid|phpsessid|passord";
+    private static final String NAMES = "(?:pg|ssh)?pass(?:word|wd|phrase)?|pwd|secret|client[_-]?secret|api[_-]?key|access[_-]?key(?:[_-]?id)?|secret[_-]?(?:access[_-]?)?key|private[_-]?key|(?:access|refresh|id|auth|bearer|session|csrf|api)[_-]?token|token|session(?:[_-]?id)?|jsessionid|phpsessid|passord";
     private static final String VALUE = "[^\\s\"'&;,<>\\\\]{3,400}";
 
+    /** What stands before a password on a command line. */
+    private static final String FLAG = "(?i)((?:^|\\s)--?(?:[\\w-]{1,30}-)?(?:pass(?:word|wd|phrase)?|pwd|secret|token|hashes)(?:=|\\s{1,5})";
+    private static final String NAMED = "(?i)((?:^|[^\\w-]|_)(?:" + NAMES + ")=";
     private static final List<Kind> KINDS = List.of(
         new Kind("a private key", "(-----BEGIN [A-Z ]{0,30}PRIVATE KEY-----)([\\s\\S]{1,8000}?)(?=-----END|\\z)"),
         new Kind("an Authorization header", "(?i)(\\b(?:proxy-)?authorization\\s{0,5}[:=]\\s{0,5}[\"']?(?:(?:bearer|basic|digest|negotiate|ntlm|token|apikey)\\s{1,5})?)([^\\s\"'\\r\\n][^\"'\\r\\n]{2,4000})"),
@@ -45,6 +48,11 @@ public final class Secrets {
         new Kind("a password hash", "(?i)(\\b)([0-9a-f]{32}:[0-9a-f]{32})(?![0-9a-f])"),
         new Kind("a password hash", "(\\$(?:krb5(?:tgs|asrep|pa)|2[aby]|6|5|1|y|argon2\\w{0,2}|NT)\\$)([\\w$*./@+=:,-]{8,8000})"),
         new Kind("a password hash", "(?i)((?:^|\\s)-H\\s{0,5}[\"']?)(:?[0-9a-f]{32})(?![0-9a-f])"),
+        // In quotes one can have spaces: --password "…", password="…". A sentence in JSON is none.
+        new Kind("a password", FLAG + "\")([^\"\\r\\n]{3,400})(?=\")"),
+        new Kind("a password", NAMED + "\")([^\"\\r\\n]{3,400})(?=\")"),
+        new Kind("a password", FLAG + "')([^'\\r\\n]{3,400})(?=')"),
+        new Kind("a password", NAMED + "')([^'\\r\\n]{3,400})(?=')"),
         // --password=…, --token …, /p:…
         new Kind("a password", "(?i)((?:^|\\s)--?(?:[\\w-]{1,30}-)?(?:pass(?:word|wd|phrase)?|pwd|secret|token|api-?key|hashes)(?:=|\\s{1,5})[\"']?)(" + VALUE + ")"),
         new Kind("a password", "(?i)((?:^|\\s)/p(?:ass(?:word)?)?:[\"']?)([^\\s\"']{1,200})"),
