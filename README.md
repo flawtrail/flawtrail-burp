@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/banner-dark.png">
+  <img src=".github/banner-light.png" alt="Flawtrail for Burp Suite, where a request becomes a finding">
+</picture>
+
 # Flawtrail for Burp Suite
 
 Send what you find in Burp Suite to [Flawtrail](https://github.com/flawtrail/flawtrail), the open source platform for pentest reports: a request and its response as a new finding, as proof for one that is there, or what Burp's scanner reported.
