@@ -5,7 +5,10 @@ plugins {
 group = "com.flawtrail"
 version = "0.1.0"
 
-/** The oldest Burp that has all we call. The check compiles against its API too. */
+/**
+ * The oldest Burp that has all we call. The check compiles against its API too. Dependabot only
+ * raises versions that are written behind a name, so it leaves this one alone.
+ */
 val oldestBurp = "2024.12"
 
 val oldApi = configurations.create("oldApi")
@@ -16,7 +19,7 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.flatlaf)
     testRuntimeOnly(libs.junit.launcher)
-    add(oldApi.name, "net.portswigger.burp.extensions:montoya-api:$oldestBurp")
+    add(oldApi.name, "${libs.montoya.get().module}:$oldestBurp")
 }
 
 tasks.withType<JavaCompile>().configureEach {
