@@ -24,7 +24,7 @@ public final class Secrets {
     }
 
     /** Taken out already, or where one goes: …, ***, $TOKEN, {token}, FUZZ, REDACTED. */
-    private static final Pattern NOTHING = Pattern.compile("(?i)(?:…|\\.{3}|\\*+|x{3,}|\\$.*|%\\w+%|\\{.*|<.*|\\^\\w+\\^|FUZZ\\w*|\\[?redacted\\]?|true|false|null|none|undefined|required|optional|yes|no|on|off)");
+    private static final Pattern NOTHING = Pattern.compile("(?i)(?:…|\\.{3}|\\*+|x{3,}|\\$.*|%\\w+%|\\{.*|<.*|\\^\\w+\\^|FUZZ\\w*|\\[?(?:redacted|removed)\\]?|true|false|null|none|undefined|required|optional|yes|no|on|off)");
     /** Tools where -p takes a password. For most others it is a port. */
     private static final Pattern LOGS_IN = Pattern.compile("(?i)(?:^|[\\s/\\\\|;&(])(?:nxc|netexec|crackmapexec|cme|evil-winrm|smbmap|sshpass|mysql|mysqldump|mongo|mongosh|certipy(?:-ad)?|bloodhound(?:-python|\\.py)?|bloodyad|kerbrute|wfuzz|medusa|ncrack|hydra|xfreerdp|wmiexec|psql)(?:\\.py|\\.exe)?(?=\\s)");
     private static final String NAMES = "(?:pg|ssh)?pass(?:word|wd|phrase)?|pwd|secret|client[_-]?secret|api[_-]?key|access[_-]?key(?:[_-]?id)?|secret[_-]?(?:access[_-]?)?key|private[_-]?key|(?:access|refresh|id|auth|bearer|session|csrf|api)[_-]?token|token|session(?:[_-]?id)?|jsessionid|phpsessid|passord";
@@ -62,7 +62,7 @@ public final class Secrets {
         // Impacket: domain/name:…@host
         new Kind("a password", "((?:^|\\s)[\"']?[\\w.-]{1,100}/[\\w.$-]{1,100}:)([^\\s@\"']{1,200})(?=@)"),
         // password=…, "token": "…"
-        new Kind("a password", "(?i)((?:^|[^\\w-]|_)(?:" + NAMES + ")[\"']?[ \\t]{0,3}(?:=|:)[ \\t]{0,3}[\"']?)(" + VALUE + ")"));
+        new Kind("a password", "(?i)((?:^|[^\\w-]|_)(?:" + NAMES + ")(?:\\\\?[\"'])?[ \\t]{0,3}(?:=|:)[ \\t]{0,3}(?:\\\\?[\"'])?)(" + VALUE + ")"));
 
     private static final Pattern TOKEN_NAMES = Pattern.compile("(?i)token|session|sessid|key|csrf");
     private static final Pattern SCHEME = Pattern.compile("(?i)^(?:bearer|basic|digest|negotiate|ntlm|token|apikey)\\s+");
