@@ -9,7 +9,7 @@ Send what you find in Burp Suite to [Flawtrail](https://github.com/flawtrail/fla
 
 **This is new.** It has tests of its own, but nobody has used it in a real pentest yet. If something goes wrong, please [tell us](https://github.com/flawtrail/flawtrail-burp/issues).
 
-It works in the Community Edition and in Professional, from version 2024.12. Scanner issues need Professional. Your Flawtrail has to be newer than 0.1.0-beta.11.
+It works in the Community Edition and in Professional, from version 2024.12. Scanner issues need Professional. You need Flawtrail 0.1.0 or newer.
 
 ![The dialog "Send to Flawtrail" with a title, a CVSS vector and the request, where the key in the Authorization header is left out](docs/send.png)
 
